@@ -1,0 +1,38 @@
+services:
+  app:
+    build: .
+    image: stem-separator:latest
+    container_name: stem-separator
+    ports:
+      - "8000:8000"
+    environment:
+      STEMS_DEVICE: cpu
+      STEMS_MODEL_NAME: htdemucs
+      STEMS_MAX_UPLOAD_MB: "50"
+      STEMS_JOB_TIMEOUT_S: "600"
+      STEMS_LOG_LEVEL: INFO
+    volumes:
+      # Сохраняем кэш и torch hub между рестартами контейнера
+      - stem-cache:/data
+      - torch-hub:/root/.cache/torch
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3).status==200 else sys.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    # Раскомментируйте для NVIDIA GPU passthrough на Linux-хостах:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    # environment:
+    #   STEMS_DEVICE: cuda
+
+volumes:
+  stem-cache:
+  torch-hub:

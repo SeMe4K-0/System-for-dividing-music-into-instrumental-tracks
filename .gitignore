@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Project data: cache, downloaded MUSDB samples (kept locally only)
+data/
+!data/.gitkeep
+
+# Local example tracks (user-provided audio is not committed for size/copyright)
+examples/*.mp3
+examples/*.wav
+examples/*.flac
+examples/.DS_Store
+!examples/.gitkeep
+
+# Generated outputs
+out/
+out2/
+stems.zip
+*.zip
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Logs
+*.log
+
+# Notebook outputs (commit clean notebooks only)
+# (we keep notebooks/analysis.ipynb committed; clean before commit)

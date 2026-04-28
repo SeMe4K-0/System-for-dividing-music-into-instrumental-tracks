@@ -19,7 +19,6 @@ REST API · Web UI · CLI · Docker · оценка качества на MUSDB1
 - [Архитектура](#архитектура)
 - [Конфигурация](#конфигурация)
 - [Тесты](#тесты)
-- [Что покрывает ТЗ](#что-покрывает-тз)
 
 ---
 
@@ -321,34 +320,6 @@ pytest tests/test_pipeline.py::test_zip_dir_excludes_destination -v
 
 ---
 
-## Что покрывает ТЗ
-
-| Пункт ТЗ                                                | Реализация |
-|---------------------------------------------------------|:----------:|
-| Открытая модель → 4 стема                               | ✓ Demucs htdemucs (+ htdemucs_ft опционально) |
-| Один трек локально, WAV/MP3                             | ✓ `scripts/separate_cli.py` |
-| Произвольная длина ≥ 3 мин                              | ✓ overlap-add chunking, проверено на 3:17 MP3 |
-| MUSDB18 + SDR/SIR/SAR + таблица/график                  | ✓ `scripts/evaluate.py` → JSON + PNG |
-| `POST /separate` multipart + ZIP                        | ✓ FastAPI |
-| Async                                                   | ✓ `/separate/async` + `/jobs/{id}` (бонус) |
-| Обработка ошибок (формат, размер)                       | ✓ 400/413/504/404/409/500 |
-| **Оптимизации (хотя бы 1)**                             |            |
-| · Silence trim                                          | ✓ с восстановлением длины |
-| · Чанкинг                                               | ✓ Demucs `apply_model(split=True)` |
-| · GPU                                                   | ✓ MPS / CUDA autodetect |
-| · Кэш по хешу                                           | ✓ SHA256 + LRU |
-| **Бонусы**                                              |            |
-| Docker + docker-compose                                 | ✓ |
-| Timeout                                                 | ✓ `asyncio.wait_for`, env-конфиг |
-| Спектрограммы                                           | ✓ mel-log PNG, попадают в ZIP |
-| Web UI                                                  | ✓ HTML + vanilla JS, drag&drop, плееры |
-| **Сдача**                                               |            |
-| README с запуском, примерами, метриками                 | ✓ этот файл |
-| Комментарии на критических частях                       | ✓ docstrings + inline где есть нюанс |
-| Jupyter notebook                                        | ✓ `notebooks/analysis.ipynb` |
-| Краткий отчёт 1–2 стр.                                  | ✓ `reports/REPORT.md` |
-
----
 
 ## Источники и лицензии
 
